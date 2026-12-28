@@ -1,0 +1,60 @@
+---
+title: Building glass for the web
+description: How a reading column, five inks, and a sticky section list hold together on a glass-like surface.
+date: 2026-12-28
+creditsHeading: Design reference
+credits: Layout, spacing, and type sizes were measured from Aave Design’s public article. The specimen text and diagrams on this page are original.
+---
+
+import { HeroArt } from "./hero-art"
+import { ColorSwatches } from "./color-swatches"
+import { TypeTable } from "./type-table"
+
+export function Hero() {
+  return <HeroArt />
+}
+
+Glass on a screen is not a material. It is a set of decisions that keep paper, ink, and chrome from fighting: a column you can finish, a rail that names the next heading, and a surface that can go dark without rewriting the type.
+
+The specimen below uses Inter’s single-storey *a* so the counter stays open at 16 pixels. The rest of the page is the same cut, with optical size left on for the controls around it.
+
+## The alternate
+
+The OpenType feature `cv11` selects that single-storey form. Set it after the font shorthand. A shorthand resets feature settings, and the alternate disappears without a second declaration.
+
+```css
+.article {
+  font: 400 16px/1.5 "Inter", sans-serif;
+  font-feature-settings: "cv11" on;
+}
+```
+
+---
+
+<LetterCompare />
+
+## The reading column
+
+On a wide screen the copy stops at 700 pixels. That column sits on the left of an 848-pixel track, so each line has a quiet 148 pixels of paper on its right. The sticky rail takes the 300 pixels to the left of the track.
+
+#### When the sidebar disappears
+
+Below 1080 pixels the rail folds into a top bar. The column then uses the space between two 24-pixel gutters, which can make a tablet line longer than the laptop line just above the breakpoint.
+
+## Sizes and weights
+
+The title and the section headings share a weight of 550. The title uses a tighter line height so a second line sits close to the first. Body copy stays at 16 on 24.
+
+<TypeTable />
+
+## Five text colors
+
+Most sentences use the middle gray. Titles and in-text links use the darkest ink. Captions, credits, and the unused rail items sit one or two steps lighter, so the page can rank information without extra weight.
+
+<ColorSwatches />
+
+## Space between ideas
+
+A paragraph puts 24 pixels under its last line. A section heading adds 48 pixels above its own line. Those two values stack into three blank lines before the next idea starts.
+
+<PostThemeCta />

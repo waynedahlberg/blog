@@ -1,0 +1,657 @@
+/* Editorial article chrome. Scoped to .blog so FF playground styles stay intact. */
+
+.blog,
+.blog *,
+.blog *::before,
+.blog *::after {
+  box-sizing: border-box;
+}
+
+.blog :where(h1, h2, h3, h4, h5, h6, p, ol, ul, li, figure, blockquote, pre, hr, table, th, td) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.blog :where(svg, img, video) {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.blog ::selection {
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+.blog :focus-visible {
+  outline: var(--post-focus);
+}
+
+.blog {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  font: 400 16px / 1.6 var(--font-primary);
+  color: var(--fg-1);
+  letter-spacing: var(--tracking-text);
+  background: var(--bg-max);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+}
+
+.blog .shell {
+  display: grid;
+  grid-template-columns: var(--post-rail) minmax(0, var(--post-track));
+  gap: var(--post-grid-gap);
+  padding: 0 var(--post-grid-pad);
+  min-width: 0;
+}
+
+.blog main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--post-main-top) 0 var(--post-main-bottom);
+}
+
+.blog .post {
+  display: flex;
+  flex-direction: column;
+  gap: var(--post-section-gap);
+  max-width: var(--post-column);
+}
+
+.blog .rail {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--post-rail-pad) 0;
+}
+
+.blog .back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--post-back-gap);
+  color: var(--fg-3);
+  font: var(--post-back);
+  margin-bottom: var(--post-rail-gap);
+  text-decoration: none;
+  transition: color var(--post-fast);
+}
+
+.blog .back svg {
+  width: var(--post-icon);
+  height: var(--post-icon);
+  transition: transform var(--post-fast);
+}
+
+.blog .back:hover {
+  color: var(--fg-1);
+}
+
+.blog .back:hover svg {
+  transform: var(--post-back-shift);
+}
+
+.blog .section-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.blog .section-nav a {
+  position: relative;
+  z-index: 1;
+  color: var(--fg-3);
+  font: var(--post-nav);
+  letter-spacing: var(--post-nav-tracking);
+  text-decoration: none;
+  padding: 4px 8px 4px 0;
+  transition: color var(--post-link-time);
+}
+
+.blog .section-nav a:hover {
+  color: var(--fg-2);
+}
+
+.blog .section-nav a[aria-current] {
+  color: var(--fg-1);
+}
+
+.blog .rail [aria-current]::before {
+  content: "";
+  position: absolute;
+  background: var(--brand);
+  border-radius: 50%;
+  width: var(--post-dot);
+  height: var(--post-dot);
+  left: var(--post-dot-x);
+  top: var(--post-dot-y);
+}
+
+.blog .theme-slot {
+  width: var(--post-theme-size);
+  height: var(--post-theme-size);
+}
+
+.blog .topbar,
+.blog .drawer {
+  display: none;
+}
+
+@media (max-width: 1079px) {
+  .blog .shell {
+    display: block;
+    padding: 0;
+    width: 100%;
+    max-width: var(--post-compact-max);
+  }
+
+  .blog .rail {
+    display: none;
+  }
+
+  .blog .post {
+    max-width: 100%;
+    padding: 0 var(--post-compact-pad);
+    overflow: hidden;
+  }
+
+  .blog .topbar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 10100;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--post-bar);
+    padding: 0 var(--post-compact-pad);
+    background: var(--post-bar-bg);
+  }
+
+  .blog .drawer:not([hidden]) {
+    display: flex;
+    position: fixed;
+    inset: var(--post-bar) 0 0;
+    z-index: 100000;
+    flex-direction: column;
+    padding: 20px var(--post-compact-pad);
+    gap: 24px;
+    background: var(--bg-max);
+    overflow: auto;
+  }
+
+  .blog .drawer .theme-slot {
+    margin-top: auto;
+  }
+
+  .blog .drawer .section-nav a {
+    padding-block: 10px;
+  }
+}
+
+.blog .mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--post-header-gap);
+}
+
+.blog .mast h1 {
+  font: var(--post-title);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+  color: var(--post-ink);
+  overflow-wrap: anywhere;
+}
+
+.blog .mast > :last-child {
+  flex-shrink: 0;
+}
+
+.blog article {
+  display: flex;
+  flex-direction: column;
+}
+
+.blog article > :is(h1, h2, h3) {
+  font: var(--post-section);
+  letter-spacing: var(--tracking-display);
+  padding: var(--post-heading-pad);
+  scroll-margin-top: var(--post-scroll-offset);
+  color: var(--post-ink);
+}
+
+.blog article > h4 {
+  font: var(--post-minor);
+  padding: var(--post-minor-pad);
+  color: var(--post-ink);
+}
+
+.blog article > :is(h5, h6) {
+  font: 500 14px / 1.5rem var(--font-primary);
+}
+
+.blog article p {
+  font: var(--post-prose);
+  color: var(--post-copy);
+  text-wrap: pretty;
+}
+
+.blog :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.blog article > p {
+  padding-bottom: var(--post-paragraph-end);
+}
+
+.blog article p strong {
+  font-weight: 500;
+}
+
+.blog article em.accent {
+  font: var(--post-emphasis);
+  color: var(--brand);
+}
+
+.blog article p a {
+  color: var(--post-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--post-link-rule);
+  text-underline-offset: var(--post-link-offset);
+  transition: text-decoration-color var(--post-link-time);
+}
+
+.blog article p a:hover {
+  text-decoration-color: var(--post-link-hover);
+}
+
+.blog article :is(ol, ul) {
+  list-style: none;
+  padding: 0.5rem 0 1rem 1.25rem;
+}
+
+.blog article ol {
+  padding-left: 1rem;
+  counter-reset: item;
+}
+
+.blog article li {
+  position: relative;
+  font: 460 14px / 1.25rem var(--font-primary);
+  padding: 0 0 0.5rem 0.75rem;
+}
+
+.blog article ol > li {
+  counter-increment: item;
+  padding-left: 1rem;
+}
+
+.blog article li::before {
+  position: absolute;
+  right: 100%;
+  width: 0.25rem;
+  height: 0.25rem;
+  content: "";
+}
+
+.blog article ol > li::before {
+  top: 0;
+  content: counter(item) ".";
+  color: var(--fg-4);
+}
+
+.blog article ul > li::before {
+  top: 0.65em;
+  background: var(--fg-4);
+  border-radius: 50%;
+}
+
+.blog article li :is(ol, ul) {
+  padding: 0.5rem 0 0 0.25rem;
+}
+
+.blog article li li:last-child {
+  padding-bottom: 0;
+}
+
+.blog article ul ul > li::before {
+  background: var(--bg-max);
+  box-shadow: inset 0 0 0 1px var(--fg-4);
+}
+
+.blog article li a:hover {
+  color: var(--brand);
+}
+
+.blog blockquote {
+  position: relative;
+  background: var(--bg-1);
+  padding: 1rem;
+  margin: 8px 0 16px;
+  border-radius: 0 1rem 1rem 0;
+  font: italic 420 14px / 1.4 var(--font-primary);
+}
+
+.blog blockquote::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.125rem;
+  background: var(--bg-3);
+  border-radius: 0.3125rem;
+}
+
+.blog .hero {
+  margin: var(--post-hero-offset) 0 0;
+  padding-bottom: var(--post-hero-end);
+}
+
+.blog .hero-frame {
+  margin: 0 calc(-1 * var(--post-hero-inset));
+  padding: var(--post-hero-inset);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: var(--bg-max);
+}
+
+.blog .hero-art {
+  width: 100%;
+  aspect-ratio: var(--post-hero-ratio);
+  object-fit: cover;
+  background: var(--post-hero-fill);
+  background-size: cover;
+  border-radius: var(--post-r-media);
+  overflow: hidden;
+}
+
+.blog .media {
+  display: flex;
+  flex-direction: column;
+  gap: var(--post-video-gap);
+  padding: var(--post-video-pad);
+}
+
+.blog .media :is(img, video, .media-frame) {
+  width: 100%;
+  border-radius: var(--post-r-panel);
+  background-color: var(--bg-1);
+  overflow: hidden;
+}
+
+.blog figcaption {
+  font: var(--post-caption);
+  text-align: center;
+  color: var(--post-caption-color, var(--fg-4));
+  padding: var(--post-caption-pad);
+}
+
+.blog .demo {
+  padding: var(--post-demo-space);
+}
+
+.blog .stage {
+  min-height: var(--post-demo-min);
+  border-radius: var(--post-r-media);
+  background: var(--bg-1) var(--demo-bg, none) center / cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: var(--post-demo-pad);
+}
+
+.blog .demo figcaption {
+  padding: var(--post-demo-caption-pad) 0 0;
+  font: var(--post-demo-caption);
+}
+
+.blog .demo figcaption p {
+  color: inherit;
+  font: inherit;
+}
+
+.blog article hr,
+.blog .credits::before {
+  display: block;
+  height: var(--post-rule-height);
+  width: 100%;
+  max-width: var(--post-rule-width);
+  margin: 0 auto;
+  background: var(--post-rule-fill) 0 0 / var(--post-rule-tile);
+  border: 0;
+}
+
+.blog :not(pre) > code {
+  display: inline-block;
+  font: var(--post-inline-code);
+  padding: var(--post-code-inline-pad);
+  background: var(--bg-2);
+  color: var(--fg-3);
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-radius: var(--post-r-inline);
+}
+
+.blog p code {
+  box-shadow: var(--post-code-shadow);
+}
+
+.blog pre {
+  font: var(--post-code);
+  color: var(--syntax-foreground);
+  background: var(--bg-1);
+  border-radius: var(--post-r-panel);
+  padding: var(--post-code-inset);
+  margin: var(--post-block-margin);
+  overflow-x: auto;
+}
+
+.blog pre code {
+  display: block;
+  font: inherit;
+}
+
+.blog .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: var(--post-table-pad);
+}
+
+.blog table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  color: var(--fg-1);
+  background: var(--bg-max);
+  box-shadow: 0 0 0 1px var(--bg-max);
+}
+
+.blog :is(th, td) {
+  padding: var(--post-cell-pad);
+  border-bottom: var(--post-cell-rule);
+}
+
+.blog :is(th, td):first-child {
+  border-right: var(--post-cell-rule);
+  max-width: fit-content;
+}
+
+.blog th {
+  font: var(--post-table-head);
+  letter-spacing: var(--tracking-text);
+  color: var(--fg-3);
+  text-align: left;
+  background: var(--bg-2);
+}
+
+.blog td {
+  font: var(--post-cell);
+  white-space: break-spaces;
+  background: var(--bg-1);
+}
+
+.blog tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.blog table.winner tbody tr:last-child td {
+  background: var(--post-row-tint);
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.blog .credits {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--post-footer-gap);
+  padding: var(--post-footer-pad);
+}
+
+.blog .credits::before {
+  content: "";
+  position: absolute;
+  top: var(--post-footer-rule-y);
+  left: 0;
+  right: 0;
+}
+
+.blog .credits,
+.blog .credits :is(h5, p) {
+  color: var(--fg-4);
+  font: var(--post-credits);
+}
+
+.blog .credits a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: var(--post-link-offset);
+}
+
+.blog .cta {
+  display: flex;
+  align-items: center;
+  background: var(--bg-1);
+  border-radius: var(--post-r-panel);
+  gap: var(--post-cta-gap);
+  padding: var(--post-cta-pad);
+}
+
+.blog .cta > div {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.blog .cta h2 {
+  font: var(--post-cta-title);
+}
+
+.blog .cta p {
+  color: var(--fg-3);
+  font: var(--post-small);
+}
+
+.blog .index-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: var(--post-column);
+  padding: var(--post-main-top) var(--post-grid-pad) var(--post-main-bottom);
+}
+
+.blog .index-list a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog .index-list h1 {
+  font: var(--post-title);
+  letter-spacing: var(--tracking-display);
+}
+
+.blog .index-list h2 {
+  font: var(--post-section);
+  letter-spacing: var(--tracking-display);
+  color: var(--post-ink);
+}
+
+.blog .index-list p {
+  font: var(--post-prose);
+  color: var(--post-copy);
+  padding-top: 0.5rem;
+}
+
+.blog .index-list time {
+  font: var(--post-caption);
+  color: var(--post-caption-color);
+}
+
+@media (max-width: 639px) {
+  .blog .cta {
+    flex-direction: column;
+    text-align: center;
+    text-wrap: balance;
+  }
+}
+
+.blog,
+.blog :is(h1, h2, h3, h4, h5, h6, p, em, li, nav a, blockquote, figcaption, pre, code, th, td, .back, .credits) {
+  font-feature-settings: var(--post-feature);
+}
+
+.blog .swatch {
+  flex: 1;
+  min-height: 96px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font: var(--post-caption);
+}
+
+.blog .media-frame {
+  display: flex;
+}
+
+.blog .sample {
+  font: 550 48px / 1 var(--font-primary);
+  color: var(--fg-1);
+  letter-spacing: var(--tracking-display);
+}
+
+.blog .letter-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 8%;
+}
+
+.blog .letter-hero .sample {
+  font-size: clamp(120px, 18vw, 240px);
+}
+
+.blog .sample.default {
+  font-feature-settings: "cv11" off;
+}
+
+.blog .compare {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}

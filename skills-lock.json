@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "fluid-functionalism": {
+      "commit": "89025268044ed9986d5c3bb1ace975ccb6355a0d",
+      "computedHash": "76c972f388fc48fcbf97893468ee63bfcf922f261a74aab2a3995f4f131d1b75",
+      "skillPath": "skills/fluid-functionalism/SKILL.md",
+      "source": "mickadesign/fluid-functionalism",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
