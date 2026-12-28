@@ -4,11 +4,11 @@ import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Tooltip } from "@/components/ui/tooltip";
-import { useIcons } from "@/lib/icon-context";
-import type { PostMeta } from "@/lib/post-meta";
+import { FadeIn, postReveal } from "@/components/blog/fade-in";
 import { SectionNav } from "@/components/blog/section-nav";
 import { ShareMenu } from "@/components/blog/share-menu";
-import { ThemeToggle } from "@/components/blog/theme-toggle";
+import { useIcons } from "@/lib/icon-context";
+import type { PostMeta } from "@/lib/post-meta";
 
 type ArticleShellProps = {
   post: PostMeta;
@@ -26,16 +26,13 @@ export function ArticleShell({ post, hero, children }: ArticleShellProps) {
   return (
     <div className="shell">
       <aside className="rail">
-        <div>
+        <FadeIn delay={postReveal.rail}>
           <Link href="/blog" className="back">
             <ArrowLeft size={16} strokeWidth={1.5} />
             Design
           </Link>
-          {articleReady ? <SectionNav articleRef={articleRef} /> : null}
-        </div>
-        <div className="theme-slot">
-          <ThemeToggle />
-        </div>
+        </FadeIn>
+        {articleReady ? <SectionNav articleRef={articleRef} /> : null}
       </aside>
 
       <header className="topbar">
@@ -61,31 +58,34 @@ export function ArticleShell({ post, hero, children }: ArticleShellProps) {
             onNavigate={() => setDrawerOpen(false)}
           />
         ) : null}
-        <div className="theme-slot">
-          <ThemeToggle />
-        </div>
       </div>
 
       <main>
         <div className="post">
           <div className="mast">
             <h1>{post.title}</h1>
-            <ShareMenu title={post.title} />
+            <FadeIn delay={postReveal.share}>
+              <ShareMenu title={post.title} />
+            </FadeIn>
           </div>
-          {hero}
-          <article
-            ref={(node) => {
-              articleRef.current = node;
-              setArticleReady(Boolean(node));
-            }}
-          >
-            {children}
-          </article>
+          {hero ? <FadeIn delay={postReveal.hero}>{hero}</FadeIn> : null}
+          <FadeIn delay={postReveal.body}>
+            <article
+              ref={(node) => {
+                articleRef.current = node;
+                setArticleReady(Boolean(node));
+              }}
+            >
+              {children}
+            </article>
+          </FadeIn>
           {(post.creditsHeading || post.credits) && (
-            <footer className="credits">
-              {post.creditsHeading ? <h5>{post.creditsHeading}</h5> : null}
-              {post.credits ? <p>{post.credits}</p> : null}
-            </footer>
+            <FadeIn delay={postReveal.credits}>
+              <footer className="credits">
+                {post.creditsHeading ? <h5>{post.creditsHeading}</h5> : null}
+                {post.credits ? <p>{post.credits}</p> : null}
+              </footer>
+            </FadeIn>
           )}
         </div>
       </main>

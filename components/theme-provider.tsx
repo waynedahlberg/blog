@@ -2,6 +2,12 @@
 
 import * as React from "react";
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes";
+import {
+  appearanceChangeHost,
+  applyAppearanceClass,
+  nextAppearance,
+  runAppearanceChange,
+} from "@/lib/appearance";
 
 // next-themes on the class strategy the theme tokens read (.dark on <html>),
 // plus a D shortcut that flips between light and dark.
@@ -38,7 +44,11 @@ function ThemeHotkey() {
       ) {
         return;
       }
-      setTheme(resolvedTheme === "dark" ? "light" : "dark");
+      const next = nextAppearance(resolvedTheme);
+      runAppearanceChange(() => {
+        applyAppearanceClass(next, document.documentElement);
+        setTheme(next);
+      }, appearanceChangeHost());
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);

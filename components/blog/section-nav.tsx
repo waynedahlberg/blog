@@ -1,17 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { useFluidHover, useRegisterFluidHoverItem } from "@/hooks/use-fluid-hover";
 import { FluidHoverHighlight } from "@/components/fluid-hover-highlight";
 import { useHeadings } from "@/components/ui/table-of-contents";
+import { tocItemDelay } from "@/components/blog/fade-in";
 import { cn } from "@/lib/utils";
 import { fontWeights } from "@/lib/font-weight";
+import { spring } from "@/lib/springs";
 import { usePopupShape } from "@/lib/shape-context";
 
 type SectionNavProps = {
   articleRef: RefObject<HTMLElement | null>;
   className?: string;
   onNavigate?: () => void;
+  delayBase?: number;
 };
 
 function SectionLink({
@@ -21,6 +25,7 @@ function SectionLink({
   current,
   registerItem,
   onNavigate,
+  delay,
 }: {
   id: string;
   label: ReactNode;
@@ -28,16 +33,21 @@ function SectionLink({
   current: boolean;
   registerItem: (index: number, element: HTMLElement | null) => void;
   onNavigate?: () => void;
+  delay: number;
 }) {
   const ref = useRef<HTMLAnchorElement>(null);
+  const reduced = useReducedMotion();
   useRegisterFluidHoverItem(registerItem, index, ref);
 
   return (
-    <a
+    <motion.a
       ref={ref}
       href={`#${id}`}
       aria-current={current ? "location" : undefined}
       onClick={onNavigate}
+      initial={reduced ? false : { opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ ...spring.fast, delay }}
     >
       <span className="inline-grid">
         <span
@@ -58,11 +68,16 @@ function SectionLink({
           {label}
         </span>
       </span>
-    </a>
+    </motion.a>
   );
 }
 
-export function SectionNav({ articleRef, className, onNavigate }: SectionNavProps) {
+export function SectionNav({
+  articleRef,
+  className,
+  onNavigate,
+  delayBase,
+}: SectionNavProps) {
   const items = useHeadings(articleRef, "h2");
   const navRef = useRef<HTMLElement>(null);
   const hover = useFluidHover(navRef, { axis: "y", nearest: true });
@@ -115,6 +130,7 @@ export function SectionNav({ articleRef, className, onNavigate }: SectionNavProp
           current={currentId === item.id}
           registerItem={hover.registerItem}
           onNavigate={onNavigate}
+          delay={tocItemDelay(index, delayBase)}
         />
       ))}
     </nav>
